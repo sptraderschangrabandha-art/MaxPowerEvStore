@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MaxPower EV Store</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f5f9;color:#222}
+header{background:#102c50;color:white;padding:18px}
+.brand{font-size:25px;font-weight:bold}
+header p{margin:6px 0 0;color:#c9d9ed}
+.search{padding:14px;background:white}
+.search input{width:100%;padding:13px;border:1px solid #ddd;border-radius:9px;font-size:16px}
+.banner{margin:14px;padding:25px 18px;background:linear-gradient(120deg,#073b73,#087e9e);color:white;border-radius:13px}
+.banner h2{font-size:25px;margin:0 0 10px}
+.banner p{line-height:1.5}
+button{border:0;border-radius:7px;padding:11px 16px;font-weight:bold;cursor:pointer}
+.banner button{background:#ffca28;color:#222}
+h3{margin:20px 14px 12px}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 12px}
+.cat{background:white;padding:16px 5px;text-align:center;border-radius:10px;font-size:14px;font-weight:bold}
+.cat span{font-size:28px;display:block;margin-bottom:8px}
+.products{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:12px}
+.product{background:white;border-radius:10px;overflow:hidden;box-shadow:0 2px 7px #0001}
+.product img{width:100%;height:125px;object-fit:contain;background:#eef2f6}
+.product h4{margin:10px;font-size:15px}
+.product p{margin:8px 10px;color:#087b47;font-weight:bold}
+.product button{margin:5px 10px 12px;background:#087b47;color:white;width:calc(100% - 20px)}
+.contact{background:#102c50;color:white;margin:14px;padding:20px;border-radius:12px;text-align:center}
+.contact a{color:#ffcf42}
+footer{text-align:center;padding:20px;color:#777;font-size:13px}
+.admin{padding:14px;text-align:center}
+.admin button{background:#253c5a;color:white}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">⚡ MAXPOWER EV STORE</div>
+<p>আপনার বিশ্বস্ত Electric Vehicle শোরুম</p>
+</header>
+
+<div class="search">
+<input id="search" placeholder="প্রোডাক্ট খুঁজুন..." oninput="render()">
+</div>
+
+<section class="banner">
+<h2>Welcome to MaxPower EV Store</h2>
+<p>Electric Rickshaw, E-Scooty এবং EV Products কিনুন সহজেই।</p>
+<button onclick="document.getElementById('products').scrollIntoView()">Shop Now →</button>
+</section>
+
+<h3>Shop by Category</h3>
+<div class="categories">
+<div class="cat"><span>🛺</span>E-Rickshaw</div>
+<div class="cat"><span>🛵</span>E-Scooty</div>
+<div class="cat"><span>🔋</span>Battery</div>
+</div>
+
+<h3 id="products">Our Products</h3>
+<div class="products" id="list"></div>
+
+<div class="admin">
+<button onclick="addProduct()">＋ Add Product (Admin)</button>
+</div>
+
+<div class="contact">
+<h3>Contact MaxPower EV Store</h3>
+<p>অর্ডার করতে WhatsApp করুন</p>
+<p>📞 7478313452</p>
+<p>📞 9733216446</p>
+<a href="https://wa.me/917478313452">WhatsApp Now</a>
+</div>
+
+<footer>
+© 2026 MaxPower EV Store<br>
+All Rights Reserved.
+</footer>
+
+<script>
+let items=JSON.parse(localStorage.getItem('maxproducts')||'[]');
+
+function render(){
+let q=document.getElementById('search').value.toLowerCase();
+document.getElementById('list').innerHTML=items.filter(x=>x.name.toLowerCase().includes(q)).map((x,i)=>`
+<div class="product">
+<img src="${x.img||'https://placehold.co/300x180?text=MaxPower+EV'}">
+<h4>${x.name}</h4>
+<p>${x.price||'দাম জানতে যোগাযোগ করুন'}</p>
+<button onclick="order('${x.name.replace(/'/g,"")}')">Order on WhatsApp</button>
+</div>`).join('')||'<p>এখনও কোনো Product যোগ করা হয়নি।</p>';
+}
+function order(name){
+location.href='https://wa.me/917478313452?text='+encodeURIComponent('আমি '+name+' কিনতে চাই।');
+}
+function addProduct(){
+let pass=prompt('Admin Password লিখুন');
+if(pass!=='maxpower123'){alert('ভুল Password');return}
+let name=prompt('Product Name লিখুন');
+if(!name)return;
+let price=prompt('Price লিখুন')||'দাম জানতে যোগাযোগ করুন';
+let img=prompt('Image URL দিন (না থাকলে ফাঁকা রাখুন)')||'';
+items.push({name,price,img});
+localStorage.setItem('maxproducts',JSON.stringify(items));
+render();
+alert('Product যোগ হয়েছে!');
+}
+render();
+</script>
+</body>
+</html>
